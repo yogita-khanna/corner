@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300..700&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Outfit:wght@300;400;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  background-color: #ffffff;
+}
+
+@layer components {
+  .minimal-bg {
+    @apply min-h-screen bg-white relative overflow-x-hidden;
+    background-image: 
+      linear-gradient(rgba(241, 245, 249, 0.5) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(241, 245, 249, 0.5) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+
+  .text-reveal {
+    @apply opacity-0 animate-reveal;
+  }
+}
+
+@keyframes title-reveal {
+  0% { transform: translateY(100%); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.animate-reveal {
+  animation: title-reveal 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.font-serif {
+  font-family: 'Playfair Display', serif;
+}
+
+.font-sans {
+  font-family: 'Inter', sans-serif;
+}
+
+.transition-slow {
+  transition: all 1.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
